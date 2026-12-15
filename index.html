@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Эвристическая олимпиада «Игры и стратегии»</title>
+<meta name="claude:search" content="Сайт эвристической олимпиады по математике «Игры и стратегии» для 5–6 классов. Здесь читают правила и сроки, открывают задания трёх номинаций и отправляют работу. Оформлен как акварельный научный плакат с орбитами и звёздной пылью.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,500&family=Marck+Script&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f8f6f1;--ink:#14284d;--gold:#9a7a3e;--mist:#a9bbd1;--card:#fffdf8cc;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0f1a30;--ink:#ece6d8;--gold:#d3b473;--mist:#425a7e;--card:#17264299}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0f1a30;--ink:#ece6d8;--gold:#d3b473;--mist:#425a7e;--card:#17264299}
+*{box-sizing:border-box;margin:0}
+body{font:clamp(18px,1.15vw,23px)/1.5 'Cormorant Garamond',Georgia,serif;color:var(--ink);background:radial-gradient(60% 40% at 0 0,color-mix(in srgb,var(--mist) 50%,transparent),transparent),radial-gradient(50% 45% at 100% 100%,color-mix(in srgb,var(--mist) 60%,transparent),transparent),var(--bg);background-attachment:fixed;min-height:100vh;overflow-x:hidden}
+canvas{position:fixed;inset:0;pointer-events:none;z-index:5}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 28px;padding:16px;border-bottom:1px solid var(--gold)}
+a{color:inherit}
+nav a{text-decoration:none;border-bottom:2px solid transparent}
+nav a[aria-current]{border-color:var(--gold)}
+main{max-width:1500px;margin:auto;padding:4vh 5vw;min-height:68vh}
+section{display:none}
+section.on{display:block;animation:in .7s}
+@keyframes in{from{opacity:0;filter:blur(10px);transform:scale(.97)}}
+h1{font-size:clamp(40px,7vw,120px);line-height:1;text-align:center;letter-spacing:.03em}
+h2{font-size:clamp(32px,3.6vw,62px);text-align:center;margin-bottom:24px}
+h3{font-size:1.4em;line-height:1.2;margin-bottom:8px}
+.s{font-family:'Marck Script',cursive;color:var(--gold);text-align:center;font-size:1.35em}
+.btn{display:inline-block;padding:10px 28px;border:1px solid var(--gold);border-radius:40px;background:var(--ink);color:var(--bg);font:600 1em 'Cormorant Garamond',serif;text-decoration:none;cursor:pointer}
+.btn:hover{box-shadow:0 0 24px var(--gold)}
+.c{text-align:center}
+.orb{position:relative;width:min(340px,72vw);aspect-ratio:1;margin:20px auto;display:grid;place-items:center}
+.orb>b{font-size:min(150px,30vw);font-weight:400;animation:fl 5s ease-in-out infinite}
+.orb i{position:absolute;inset:0;border:1px solid var(--gold);border-radius:50%;animation:sp 14s linear infinite}
+.orb i:nth-of-type(2){inset:11%;animation-duration:9s;animation-direction:reverse}
+.orb i::after{content:attr(data-s);position:absolute;top:-18px;left:50%;font-style:normal;font-size:30px}
+@keyframes sp{to{transform:rotate(360deg)}}
+@keyframes fl{50%{transform:translateY(-16px)}}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(360px,100%),1fr));gap:24px}
+.p{background:var(--card);border:1px solid var(--gold);outline:1px solid var(--gold);outline-offset:5px;padding:26px;margin:6px}
+a.p{text-decoration:none;text-align:center;transition:.3s}
+a.p:hover{transform:translateY(-10px);box-shadow:0 14px 40px var(--mist)}
+a.p b{display:block;font-size:90px;font-weight:400;animation:fl 4s ease-in-out infinite}
+ul,ol{padding-left:22px}
+.p p{margin-bottom:10px}
+footer{border-top:1px solid var(--gold);padding:30px 5vw;text-align:center}
+footer p{margin-bottom:6px}
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas>
+<nav>
+<a href="#home">Главная</a><a href="#info">Об олимпиаде</a><a href="#rules">Правила</a><a href="#tasks">Номинации и задания</a><a href="#score">Оценивание</a><a href="#send">Отправить работу</a>
+</nav>
+<main>
+<section id="home">
+<p class="s">Каждый ход начинается с мысли</p>
+<h1>ИГРЫ И СТРАТЕГИИ</h1>
+<p class="c">Эвристическая олимпиада по математике для 5–6 классов</p>
+<div class="orb"><i data-s="🎲"></i><i data-s="⚽"></i><b>♞</b></div>
+<p class="c"><a class="btn" href="#tasks">Открыть задания</a></p>
+<p class="c" id="left"></p>
+</section>
+
+<section id="info">
+<h2>Об олимпиаде</h2>
+<div class="g">
+<div class="p"><h3>Что это</h3><p>Олимпиада открытых задач: единственно верного ответа нет. Ценятся ваши идеи, гипотезы и доказательства.</p><p><b>Участники:</b> 5–6 классы, участие индивидуальное и бесплатное.</p></div>
+<div class="p"><h3>Сроки</h3><ul><li>18 января 2027: старт, задания открыты</li><li>31 января 2027, 23:59: окончание приёма работ</li><li>1–12 февраля: проверка жюри</li><li>15 февраля: результаты</li></ul></div>
+<div class="p"><h3>Награды</h3><p>Дипломы I, II и III степени в каждой номинации отдельно для 5 и 6 классов. Все приславшие работу получают сертификат участника.</p></div>
+</div>
+</section>
+
+<section id="rules">
+<h2>Регламент и правила</h2>
+<div class="p"><ol>
+<li>Олимпиада проходит заочно с 18 по 31 января 2027 года. Время на решение внутри этого срока не ограничено.</li>
+<li>Можно выбрать одну, две или все три номинации. В номинации желательно выполнить оба задания.</li>
+<li>Работа выполняется самостоятельно. Можно пользоваться книгами и проводить игровые эксперименты. Готовые решения из интернета и от нейросетей не принимаются.</li>
+<li>Записывайте ход рассуждений, пробы и даже неудачные идеи: они тоже оцениваются.</li>
+<li>Решения пишутся от руки, разборчиво. Схемы и таблицы приветствуются.</li>
+<li>От участника принимается одна работа. Присланное после срока не проверяется.</li>
+<li>Апелляция подаётся на ту же почту в течение 3 дней после объявления результатов.</li>
+</ol></div>
+</section>
+
+<section id="tasks">
+<h2>Выберите свой мир</h2>
+<div class="g">
+<a class="p" href="#board"><b>♟</b><h3>Властелины доски</h3>Настольные игры</a>
+<a class="p" href="#video"><b>🎮</b><h3>Архитекторы виртуальных миров</h3>Видеоигры</a>
+<a class="p" href="#sport"><b>🏆</b><h3>Тренерский штаб</h3>Спортивные стратегии</a>
+</div>
+</section>
+
+<section id="board">
+<h2>♟ Властелины доски</h2>
+<div class="g">
+<div class="p"><h3>Задание 1. Честная игра</h3><p>Придумайте игру для двоих на поле 5×5 с фишками. Опишите цель и правила ходов.</p><p>Сыграйте не менее трёх партий и запишите их. Есть ли преимущество у первого игрока? Обоснуйте. Если есть, как изменить правила, чтобы игра стала честной?</p></div>
+<div class="p"><h3>Задание 2. Гонка по сумме кубиков</h3><p>На поле 11 дорожек с номерами от 2 до 12. Бросают два кубика, и фишка на дорожке с выпавшей суммой делает шаг вперёд.</p><p>Какую дорожку выбрали бы вы и почему? Придумайте как можно больше способов уравнять шансы всех фишек: меняйте длину дорожек, кубики или правила.</p></div>
+</div>
+<p class="c"><br><a class="btn" href="#tasks">К номинациям</a></p>
+</section>
+
+<section id="video">
+<h2>🎮 Архитекторы виртуальных миров</h2>
+<div class="g">
+<div class="p"><h3>Задание 1. Рюкзак героя</h3><p>Рюкзак выдерживает 20 кг. Предметы (масса, польза в баллах): меч (8 кг, 10), щит (7 кг, 8), лук (5 кг, 7), палатка (9 кг, 9), еда (4 кг, 6), зелье (2 кг, 5), карта (1 кг, 3).</p><p>Что взять? Предложите разные стратегии выбора и сравните их. Придумайте игровую ситуацию, в которой лучшим станет другой набор.</p></div>
+<div class="p"><h3>Задание 2. Свой уровень</h3><p>Спроектируйте уровень на поле 8×8: вход, выход, стены, три ключа и стражники, ходящие по своим правилам.</p><p>Докажите, что уровень можно пройти. Найдите самый короткий путь и придумайте формулу, измеряющую сложность уровня.</p></div>
+</div>
+<p class="c"><br><a class="btn" href="#tasks">К номинациям</a></p>
+</section>
+
+<section id="sport">
+<h2>🏆 Тренерский штаб</h2>
+<div class="g">
+<div class="p"><h3>Задание 1. Турнир мечты</h3><p>В школьном турнире 6 команд, есть 2 площадки и 3 часа. Матч длится 20 минут.</p><p>Придумайте систему турнира и расписание, которые вы считаете самыми справедливыми. Как определить победителя при равенстве очков? Какие недостатки есть у вашей системы?</p></div>
+<div class="p"><h3>Задание 2. Решающие атаки</h3><p>Ваша баскетбольная команда попадает двухочковый бросок в 5 случаях из 10, трёхочковый — в 3 из 10. У вас и у соперника осталось по 3 атаки.</p><p>Разработайте стратегию бросков, если вы проигрываете 4 очка, ведёте 2 очка или счёт равный. Что ещё стоит учесть тренеру? Объясните свои решения.</p></div>
+</div>
+<p class="c"><br><a class="btn" href="#tasks">К номинациям</a></p>
+</section>
+
+<section id="score">
+<h2>Как оценивают работы</h2>
+<div class="p"><p>Каждое задание оценивается до 10 баллов, номинация — до 20.</p><ul>
+<li>Оригинальность идеи: до 3 баллов</li>
+<li>Математическое обоснование: до 3 баллов</li>
+<li>Несколько подходов или вариантов: до 2 баллов</li>
+<li>Ясность изложения и оформление: до 2 баллов</li>
+</ul></div>
+</section>
+
+<section id="send">
+<h2>Отправить работу</h2>
+<p class="c">Проверьте перед отправкой: все страницы сфотографированы чётко, фото вставлены в один файл Word, в письме указаны ваши данные. Инструкция и кнопка — ниже.</p>
+</section>
+</main>
+
+<footer>
+<h3>Куда, кому и в каком виде отправлять</h3>
+<p><b>Куда и кому:</b> на почту anna.yurievnaa@mail.ru</p>
+<p><b>В каком виде:</b> фотографии решений, вставленные в файл Word и прикреплённые к письму</p>
+<p><b>Тема письма:</b> «Эвристическая олимпиада»</p>
+<p><b>В тексте письма:</b> фамилия и имя, школа, класс, учитель математики</p>
+<p><br><a class="btn" id="mail" target="_blank" rel="noopener" href="mailto:anna.yurievnaa@mail.ru">Отправить работу</a></p>
+<p><br>Не забудьте прикрепить файл Word к письму. Если почта не открылась, <a href="#send" id="copy">скопируйте адрес</a> и отправьте письмо вручную.</p>
+<p id="msg" aria-live="polite"></p>
+</footer>
+
+<script>
+const $=id=>document.getElementById(id);
+$('mail').href='mailto:anna.yurievnaa@mail.ru?subject='+encodeURIComponent('Эвристическая олимпиада')+'&body='+encodeURIComponent('Фамилия и имя: \r\nШкола: \r\nКласс: \r\nУчитель математики: \r\n');
+$('copy').onclick=async e=>{e.preventDefault();try{await navigator.clipboard.writeText('anna.yurievnaa@mail.ru');$('msg').textContent='Адрес скопирован'}catch{$('msg').textContent='Выделите и скопируйте: anna.yurievnaa@mail.ru'}};
+function route(){
+ let id=location.hash.slice(1);if(!$(id)||$(id).tagName!=='SECTION')id='home';
+ document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===id));
+ const top=['board','video','sport'].includes(id)?'tasks':id;
+ document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+top?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ scrollTo(0,0);
+}
+addEventListener('hashchange',route);route();
+const start=new Date(2027,0,18),end=new Date(2027,0,31,23,59),now=new Date(),days=d=>Math.ceil((d-now)/864e5);
+$('left').textContent=now<start?'До старта дней: '+days(start):now<=end?'До окончания приёма работ дней: '+days(end):'Приём работ завершён';
+
+const cv=$('fx'),x=cv.getContext('2d'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let P=[];
+const size=()=>{cv.width=innerWidth;cv.height=innerHeight};size();addEventListener('resize',size);
+const add=(px,py,life)=>P.push({x:px,y:py,r:1+Math.random()*3,v:.2+Math.random()*.5,l:life});
+addEventListener('pointermove',e=>{if(!calm&&P.length<150)add(e.clientX,e.clientY,60)});
+(function draw(){
+ x.clearRect(0,0,cv.width,cv.height);
+ if(P.length<60)add(Math.random()*cv.width,Math.random()*cv.height,200);
+ x.fillStyle='#c29b52';
+ P=P.filter(p=>p.l-->0);
+ for(const p of P){p.y-=p.v;x.globalAlpha=Math.min(1,p.l/60)*.7;x.beginPath();
+  for(let i=0;i<8;i++){const a=i*Math.PI/4,r=i%2?p.r*.4:p.r*1.6;x.lineTo(p.x+r*Math.cos(a),p.y+r*Math.sin(a))}x.fill()}
+ if(!calm)requestAnimationFrame(draw);
+})();
+</script>
+</body>
+</html>
